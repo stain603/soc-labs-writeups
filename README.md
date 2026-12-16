@@ -1,4 +1,4 @@
-# Relatório de Investigação de Incidente — SOC
+# Relatório de Investigação de Incidente SOC
 
 **Laboratório:** LetsDefend  
 **Categoria:** Web Attack  
@@ -9,13 +9,13 @@
 **Analista:** pablo dias
 **Data:** 16/12/2026
 
-## 1. Resumo do incidente
+## Resumo do incidente
 
 Foi gerado um alerta de segurança no SIEM do ambiente LetsDefend, indicando uma possível atividade maliciosa classificada como Web Attack, com severidade Critical.
 
 O alerta estava relacionado a um servidor Microsoft SharePoint. A investigação teve como objetivo analisar os eventos associados ao ativo, identificar possíveis atividades suspeitas, avaliar as evidências disponíveis e determinar a necessidade de escalonamento.
 
-## 2. Investigação realizada
+## Investigação realizada
 
 Inicialmente, foi realizada a leitura do alerta no SIEM, com identificação das informações disponíveis, incluindo hostname, categoria, severidade e demais dados relacionados ao evento.
 
@@ -23,15 +23,13 @@ Em seguida, o servidor identificado foi localizado na ferramenta de Endpoint Sec
 
 Durante a análise dos logs, foram observados quatro registros com intervalos curtos entre si, indicando uma sequência de eventos que merecia investigação adicional.
 
-A análise do histórico do terminal revelou uma execução suspeita do PowerShell, contendo parâmetros como:
+A análise do histórico do terminal revelou uma execução suspeita do PowerShell, contendo os parâmetros :
 
 - `-nop`: impede o carregamento do perfil do PowerShell.
 - `-w hidden`: executa o processo com a janela oculta.
 - `-e`: parâmetro utilizado para fornecer um comando codificado.
 
 O conteúdo do comando estava codificado em Base64. Para realizar a análise sem executar o conteúdo suspeito, foi utilizada a ferramenta CyberChef para decodificação.
-
-## 3. Análise do conteúdo identificado
 
 Após a decodificação, foi identificado um script ASP.NET escrito em C#.
 
@@ -49,13 +47,11 @@ Essas configurações estão relacionadas aos mecanismos de validação e prote�
 
 A exposição das chaves de validação e descriptografia representa um risco relevante para a segurança da aplicação, podendo comprometer mecanismos de proteção que dependem dessas configurações.
 
-## 4. Referências e contextualização
-
 Durante a investigação, foi consultada a base MITRE ATT&CK para compreender os identificadores de táticas e técnicas associados ao alerta.
 
 Também foi utilizado o playbook disponibilizado pelo ambiente de laboratório para orientar a análise e o processo de encerramento ou escalonamento.
 
-## 5. Ações realizadas
+## Ações realizadas
 
 - Leitura e análise inicial do alerta no SIEM.
 - Identificação do servidor SharePoint relacionado ao evento.
@@ -69,7 +65,7 @@ Também foi utilizado o playbook disponibilizado pelo ambiente de laboratório p
 
 **Observação sobre a contenção:** Durante a investigação inicial, foi acionada a função de contenção do servidor antes da conclusão da análise. Posteriormente, foi identificado que essa ação havia sido antecipada, pois ainda era necessário avaliar as evidências e o contexto do incidente antes de decidir pela contenção.
 
-## 6. Conclusão
+## Conclusão
 
 Com base nas evidências analisadas e na classificação apresentada pelo cenário, a atividade foi considerada um True Positive.
 
